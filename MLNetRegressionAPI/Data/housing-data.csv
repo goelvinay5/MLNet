@@ -1,0 +1,10 @@
+Size,Rooms,Location,Price
+850,2,Urban,180000
+900,3,Urban,200000
+1200,3,Suburban,240000
+1500,4,Suburban,270000
+1800,4,Rural,250000
+2000,5,Urban,310000
+2200,5,Rural,280000
+2500,6,Urban,350000
+3000,6,Suburban,400000

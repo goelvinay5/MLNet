@@ -1,0 +1,6 @@
+@MLNetRegressionAPI_HostAddress = http://localhost:5233
+
+GET {{MLNetRegressionAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
