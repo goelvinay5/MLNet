@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.SemanticKernel;
 using MLNetRegressionAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +27,22 @@ builder.Services.AddCors(options =>
 builder.Services.AddSingleton<IrisMLService>();
 builder.Services.AddSingleton<RegressionMLService>();
 builder.Services.AddSingleton<AdvancedRegressionMLService>();
+
+// Add Semantic Kernel
+var kernelBuilder = Kernel.CreateBuilder();
+
+// OpenAI Chat Completion
+kernelBuilder.AddOpenAIChatCompletion(
+    modelId: "gpt-4o-mini",
+    apiKey: Environment.GetEnvironmentVariable("OPENAI_API_KEY")
+);
+
+// Register Tools Plugin
+kernelBuilder.Plugins.AddFromType<ToolsSkill>("tools");
+
+// Build Kernel
+var kernel = kernelBuilder.Build();
+builder.Services.AddSingleton(kernel);
 
 
 var app = builder.Build();
